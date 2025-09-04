@@ -1,0 +1,333 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Login Page Styles */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Dark overlay for better readability */
+    z-index: 1;
+}
+
+.login-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(204, 0, 204, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(204, 0, 204, 0.05) 0%, transparent 50%);
+    animation: pulse 4s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+}
+
+.login-form {
+    background-color: rgba(17, 17, 17, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 0 20px rgba(204, 0, 204, 0.05);
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 0.5s ease;
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-form h2 {
+    color: #cc00cc;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(204, 0, 204, 0.2);
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background-color: rgba(26, 26, 26, 0.8);
+    border: 1px solid #2a2a2a;
+    border-radius: 5px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #cc00cc;
+    box-shadow: 0 0 10px rgba(204, 0, 204, 0.2);
+}
+
+.login-form button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Dashboard Styles */
+.dashboard-body {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #111;
+    padding: 20px;
+    border-right: 2px solid #2a2a2a;
+    position: fixed;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar h2 {
+    color: #cc00cc;
+    margin-bottom: 30px;
+    font-size: 1.5em;
+    text-shadow: 0 0 10px rgba(204, 0, 204, 0.3);
+}
+
+.sidebar a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+}
+
+.sidebar a:hover {
+    background-color: #cc00cc;
+    color: #000;
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(204, 0, 204, 0.3);
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    width: calc(100% - 250px);
+}
+
+.computer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.computer-card {
+    background-color: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.computer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(204, 0, 204, 0.15);
+    border-color: #cc00cc;
+}
+
+.computer-card h3 {
+    color: #cc00cc;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    text-shadow: 0 0 10px rgba(204, 0, 204, 0.2);
+}
+
+.computer-card p {
+    margin: 10px 0;
+    color: #ccc;
+}
+
+.timer {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #cc00cc;
+    text-shadow: 0 0 10px rgba(204, 0, 204, 0.2);
+}
+
+.open-time {
+    color: #cc00cc;
+    font-weight: bold;
+}
+
+.seconds {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.balance {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #cc00cc;
+    text-shadow: 0 0 10px rgba(204, 0, 204, 0.2);
+}
+
+button {
+    background-color: #1a1a1a;
+    color: #fff;
+    border: 1px solid #2a2a2a;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #cc00cc;
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(204, 0, 204, 0.3);
+}
+
+button[name="reset"] {
+    background-color: #ff4444;
+    border-color: #ff4444;
+}
+
+button[name="reset"]:hover {
+    background-color: #ff6666;
+    box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.status.online {
+    background-color: #00ff88;
+    color: #000;
+}
+
+.status.offline {
+    background-color: #ff4444;
+    color: #fff;
+}
+
+/* Audit Log Styles */
+.audit-container {
+    padding: 20px;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #111;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.audit-table th,
+.audit-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.audit-table th {
+    background-color: #1a1a1a;
+    color: #cc00cc;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(204, 0, 204, 0.2);
+}
+
+.audit-table tr:hover {
+    background-color: #1a1a1a;
+}
+
+.audit-table td {
+    color: #ccc;
+}
+
+/* Error Messages */
+.error-message {
+    background-color: #ff4444;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    text-align: center;
+}
+
+/* Success Messages */
+.success-message {
+    background-color: #cc00cc;
+    color: #000;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    text-align: center;
+} 
